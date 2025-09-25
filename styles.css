@@ -1,0 +1,503 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #2c1810 0%, #4a2c1a 50%, #6b4423 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 800px;
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 2px solid #ffd700;
+}
+
+/* 游戏头部 */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: linear-gradient(135deg, #8b4513, #a0522d);
+    border-radius: 15px;
+    border: 2px solid #ffd700;
+}
+
+.gold-display {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #ffd700;
+}
+
+.gold-icon {
+    font-size: 32px;
+    animation: bounce 2s infinite;
+}
+
+.gold-amount {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.level-display {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    color: #fff;
+}
+
+.level-number {
+    color: #ffd700;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* 游戏主区域 */
+.game-area {
+    margin-bottom: 20px;
+}
+
+/* 挖矿区域 */
+.mining-area {
+    position: relative;
+    height: 300px;
+    background: linear-gradient(180deg, #8b4513 0%, #654321 50%, #4a3018 100%);
+    border-radius: 15px;
+    border: 2px solid #d4af37;
+    overflow: hidden;
+}
+
+.mine-background {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image:
+        repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(0, 0, 0, 0.1) 10px, rgba(0, 0, 0, 0.1) 20px),
+        repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(0, 0, 0, 0.1) 10px, rgba(0, 0, 0, 0.1) 20px);
+    animation: backgroundMove 10s linear infinite;
+}
+
+.miner-character {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.miner-body {
+    font-size: 48px;
+    animation: idleBounce 1s ease-in-out infinite alternate;
+}
+
+.pickaxe {
+    font-size: 24px;
+    margin-top: 5px;
+    transform-origin: center;
+    transition: transform 0.2s ease;
+}
+
+.mining .pickaxe {
+    animation: swing 0.3s ease-in-out;
+}
+
+/* 金矿 */
+.gold-veins {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.gold-vein {
+    position: absolute;
+    font-size: 24px;
+    cursor: pointer;
+    pointer-events: all;
+    transition: all 0.3s ease;
+    animation: float 2s ease-in-out infinite;
+}
+
+.gold-vein:hover {
+    transform: scale(1.2);
+    filter: brightness(1.5);
+}
+
+.gold-vein:nth-child(1) {
+    top: 20%;
+    left: 20%;
+    animation-delay: 0s;
+}
+
+.gold-vein:nth-child(2) {
+    top: 40%;
+    right: 25%;
+    animation-delay: 0.5s;
+}
+
+.gold-vein:nth-child(3) {
+    top: 15%;
+    right: 15%;
+    animation-delay: 1s;
+}
+
+.gold-vein:nth-child(4) {
+    bottom: 30%;
+    left: 15%;
+    animation-delay: 1.5s;
+}
+
+/* 挖矿按钮 */
+.mining-controls {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.mine-button {
+    background: linear-gradient(135deg, #ffd700, #ffed4e);
+    border: none;
+    padding: 15px 30px;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.mine-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(255, 215, 0, 0.4);
+}
+
+.mine-button:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 10px rgba(255, 215, 0, 0.3);
+}
+
+.mine-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.auto-mine {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    font-size: 16px;
+}
+
+.auto-mine-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.auto-mine-checkbox {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+/* 商店 */
+.shop-section {
+    margin-bottom: 20px;
+}
+
+.shop-title {
+    color: #ffd700;
+    font-size: 20px;
+    margin-bottom: 15px;
+    text-align: center;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.shop-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.shop-item {
+    background: linear-gradient(135deg, #8b4513, #a0522d);
+    border: 2px solid #d4af37;
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.shop-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+}
+
+.shop-item.affordable {
+    border-color: #ffd700;
+    background: linear-gradient(135deg, #a0522d, #cd853f);
+}
+
+.shop-item.maxed {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.item-icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.item-name {
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.item-cost {
+    color: #ffd700;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.item-level {
+    color: #ccc;
+    font-size: 12px;
+}
+
+/* 成就 */
+.achievements-section {
+    margin-bottom: 20px;
+}
+
+.achievements-title {
+    color: #ffd700;
+    font-size: 20px;
+    margin-bottom: 15px;
+    text-align: center;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.achievements-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.achievement {
+    background: linear-gradient(135deg, #8b4513, #a0522d);
+    border: 2px solid #d4af37;
+    border-radius: 15px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.3s ease;
+}
+
+.achievement.unlocked {
+    border-color: #ffd700;
+    background: linear-gradient(135deg, #cd853f, #daa520);
+    animation: achievementUnlock 0.5s ease-in-out;
+}
+
+.achievement-icon {
+    font-size: 32px;
+}
+
+.achievement-info {
+    flex: 1;
+}
+
+.achievement-name {
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.achievement-desc {
+    color: #ccc;
+    font-size: 12px;
+}
+
+/* 动画 */
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-10px);
+    }
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes idleBounce {
+    0% {
+        transform: translateY(0);
+    }
+    100% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes swing {
+    0% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(-20deg);
+    }
+    75% {
+        transform: rotate(20deg);
+    }
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes backgroundMove {
+    0% {
+        background-position: 0 0;
+    }
+    100% {
+        background-position: 20px 20px;
+    }
+}
+
+@keyframes achievementUnlock {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .game-container {
+        padding: 15px;
+    }
+
+    .game-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .gold-display {
+        font-size: 20px;
+    }
+
+    .gold-icon {
+        font-size: 28px;
+    }
+
+    .mining-area {
+        height: 250px;
+    }
+
+    .miner-body {
+        font-size: 36px;
+    }
+
+    .pickaxe {
+        font-size: 20px;
+    }
+
+    .shop-items {
+        grid-template-columns: 1fr;
+    }
+
+    .achievements-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 金币弹出效果 */
+.gold-popup {
+    position: absolute;
+    color: #ffd700;
+    font-size: 24px;
+    font-weight: bold;
+    pointer-events: none;
+    animation: goldPopup 1s ease-out forwards;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes goldPopup {
+    0% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+}
+
+/* 点击效果 */
+.click-effect {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.8), transparent);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: clickRipple 0.6s ease-out forwards;
+}
+
+@keyframes clickRipple {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(3);
+        opacity: 0;
+    }
+}

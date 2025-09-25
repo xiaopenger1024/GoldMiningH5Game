@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黄金挖矿H5游戏</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- 游戏头部 -->
+        <div class="game-header">
+            <div class="gold-display">
+                <span class="gold-icon">💰</span>
+                <span class="gold-amount">0</span>
+            </div>
+            <div class="level-display">
+                <span class="level-text">等级:</span>
+                <span class="level-number">1</span>
+            </div>
+        </div>
+
+        <!-- 游戏主区域 -->
+        <div class="game-area">
+            <!-- 挖矿区域 -->
+            <div class="mining-area">
+                <div class="mine-background"></div>
+                <div class="miner-character" id="miner">
+                    <div class="miner-body">👷</div>
+                    <div class="pickaxe">⛏️</div>
+                </div>
+                <div class="gold-veins">
+                    <div class="gold-vein" data-gold="10">💎</div>
+                    <div class="gold-vein" data-gold="5">🪨</div>
+                    <div class="gold-vein" data-gold="20">💰</div>
+                    <div class="gold-vein" data-gold="15">🏆</div>
+                </div>
+            </div>
+
+            <!-- 挖矿按钮 -->
+            <div class="mining-controls">
+                <button id="mine-btn" class="mine-button">
+                    <span class="mine-icon">⛏️</span>
+                    <span class="mine-text">挖矿</span>
+                </button>
+                <div class="auto-mine">
+                    <label class="auto-mine-label">
+                        <input type="checkbox" id="auto-mine-checkbox">
+                        <span>自动挖矿</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 商店区域 -->
+        <div class="shop-section">
+            <h3 class="shop-title">商店</h3>
+            <div class="shop-items">
+                <div class="shop-item" data-upgrade="pickaxe" data-cost="50">
+                    <div class="item-icon">⛏️</div>
+                    <div class="item-name">升级矿镐</div>
+                    <div class="item-cost">💰 50</div>
+                    <div class="item-level">等级 1</div>
+                </div>
+                <div class="shop-item" data-upgrade="miner" data-cost="100">
+                    <div class="item-icon">👷</div>
+                    <div class="item-name">雇佣矿工</div>
+                    <div class="item-cost">💰 100</div>
+                    <div class="item-level">等级 1</div>
+                </div>
+                <div class="shop-item" data-upgrade="efficiency" data-cost="200">
+                    <div class="item-icon">⚡</div>
+                    <div class="item-name">提升效率</div>
+                    <div class="item-cost">💰 200</div>
+                    <div class="item-level">等级 1</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 成就区域 -->
+        <div class="achievements-section">
+            <h3 class="achievements-title">成就</h3>
+            <div class="achievements-list">
+                <div class="achievement" data-achievement="first-gold">
+                    <div class="achievement-icon">🥇</div>
+                    <div class="achievement-name">初次挖矿</div>
+                    <div class="achievement-desc">获得第一个黄金</div>
+                </div>
+                <div class="achievement" data-achievement="gold-100">
+                    <div class="achievement-icon">💎</div>
+                    <div class="achievement-name">黄金收集者</div>
+                    <div class="achievement-desc">累计获得100黄金</div>
+                </div>
+                <div class="achievement" data-achievement="level-10">
+                    <div class="achievement-icon">👑</div>
+                    <div class="achievement-name">矿场大亨</div>
+                    <div class="achievement-desc">达到10级</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 游戏音效 -->
+    <audio id="mine-sound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmFgU7k9n1unEiBC13yO/eizEIHWq+8+OWT" type="audio/wav">
+    </audio>
+
+    <script src="game.js"></script>
+</body>
+</html>
